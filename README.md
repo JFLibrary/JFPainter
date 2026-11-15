@@ -2,6 +2,8 @@
 
 # JFPainter
 
+**[painter.jfreund.org](https://painter.jfreund.org)** · [jflib.org](https://jflib.org) · [Discord](https://discord.gg/cX3jUxVvTm)
+
 JFPainter is a raster graphics editor inspired by paint.net, written in Rust with
 [JFLib](https://github.com/JFLibrary/JFLib) (the crate [`jflib`](https://crates.io/crates/jflib)).
 It combines a layered canvas, multiple open documents, selection tools, image adjustments,
