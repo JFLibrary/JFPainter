@@ -91,7 +91,6 @@ Run from the repository's root:
 
 ```sh
 cargo build
-cargo build --target x86_64-unknown-linux-gnu
 cargo jflib web --modes scalar
 python tools/plugins.py
 cargo jflib test

@@ -22,6 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 TRIPLE = {"win": "x86_64-pc-windows-msvc", "linux": "x86_64-unknown-linux-gnu"}
 DISTRO = os.environ.get("JFLIB_WSL_DISTRO", "Ubuntu-24.04")
 HOST = "win" if os.name == "nt" else "linux"
+# a Linux program built on Windows links with rust-lld (it comes with rustup): there is no cc for
+# Linux here; on Linux itself Rust's default, cc, links it (JFLib 0.2.1: `cargo run`, no flags)
+CROSS = ["--config", 'target.x86_64-unknown-linux-gnu.rustflags=["-C", "linker=rust-lld", "-C", "linker-flavor=ld.lld"]']
 
 
 def targets(choice):
@@ -42,7 +45,7 @@ def exe(target, release=False):
 def build(targets, release=False):
     """cargo build of the program for each target; raises CalledProcessError when one fails"""
     for t in targets:
-        cmd = ["cargo", "build", "--bin", "JFPainter"] + (["--release"] if release else []) + ([] if t == HOST else ["--target", TRIPLE[t]])
+        cmd = ["cargo", "build", "--bin", "JFPainter"] + (["--release"] if release else []) + ([] if t == HOST else ["--target", TRIPLE[t]] + (CROSS if t == "linux" else []))
         subprocess.run(cmd, cwd=ROOT, check=True)
 
 

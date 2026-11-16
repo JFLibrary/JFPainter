@@ -27,10 +27,10 @@ test = false
 bench = false
 
 [dependencies]
-jflib = "0.1"
+jflib = "0.2"
 
 [build-dependencies]
-jflib-build = "0.1"
+jflib-build = "0.2"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = [

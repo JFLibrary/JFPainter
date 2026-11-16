@@ -147,15 +147,15 @@ cargo run -- --open "C:\Pictures\example.png" --theme dark
 
 ### Linux
 
-Name the target, also on Linux (`.cargo/config.toml` says why):
+The same as on Windows:
 
 ```sh
-rustup target add x86_64-unknown-linux-gnu
-cargo run --target x86_64-unknown-linux-gnu
+cargo run
 ```
 
-Running the program needs a Wayland or X11 session. On Windows the same `cargo build --target
-x86_64-unknown-linux-gnu` makes the Linux program (`target/x86_64-unknown-linux-gnu/debug/JFPainter`).
+Running the program needs a Wayland or X11 session. On Windows `python tools/linux_test.py` builds
+the Linux program (`target/x86_64-unknown-linux-gnu/debug/JFPainter`) and runs the tests through WSL;
+`cargo jflib package` makes the Linux packages.
 
 ### Browser / WebAssembly
 
