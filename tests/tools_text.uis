@@ -272,6 +272,11 @@ expect #532485 value 1
 click #327680
 type "zzqqxxnomatch"
 expect #532485 value 0
+# one Esc in the search box closes the list (JFLib 0.2.2); opened again, it holds every family
 key esc
+expect #327680 closed
+click #327680
+expect #327680 open
+expect #532485 value 1
 key esc
-expect #532485 value 0
+expect #327680 closed
