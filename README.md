@@ -14,6 +14,10 @@ Use it for drawing, photo editing, compositing, and converting images between
 formats. For a smaller drawing program, see
 [Kritzel](https://github.com/JFLibrary/JFLib/tree/main/apps/Kritzel).
 
+**Download:** the [releases](https://github.com/JFLibrary/JFPainter/releases) have a setup for
+Windows, a `.dmg` for macOS (Apple silicon and Intel), and a `.deb`, an RPM, an AppImage and a
+Flatpak bundle for Linux. What changed is in [CHANGELOG.md](CHANGELOG.md).
+
 ![JFPainter in its dark theme, with the canvas and Tools, Colors, History, and Layers panels](docs/images/jfpainter-dark.png)
 
 *JFPainter with the WinUI style and dark theme. German is the default UI language; English and French catalogs are also available.*
@@ -75,7 +79,7 @@ variant of the corresponding file specification.
 | WebP | `.webp` | Yes | Yes | Lossy and lossless images with transparency. |
 | AVIF | `.avif` | Yes | Yes | AV1-based images. |
 | HEIC / HEIF | `.heic`, `.heif` | Yes | Yes | HEVC-based images in a HEIF container. |
-| JPEG XL | `.jxl` | Yes | Yes | The additional `jxlenc` module supplies the enhanced encoder; see the build notes below. |
+| JPEG XL | `.jxl` | Yes | Yes | On the desktop the encoder is built into the program. |
 | JPEG XR | `.jxr`, `.wdp`, `.hdp`, `.wmp` | Yes | Yes | JPEG XR raster images. |
 | paint.net document | `.pdn` | Yes | Yes | Preserves the document's raster layers; see below. |
 | Photoshop PSD | `.psd` | Yes | Yes | Raster layers, names, visibility, opacity and supported blend modes; 8-bit layered RGB(A) export. |
@@ -217,9 +221,11 @@ The style is chosen when building: the environment variable `JFLIB_STYLE` (`winu
 `kde`, `macos`; without it `winui`) picks it for `cargo build` and `cargo run`. Theme and scale
 can be selected when launching, for example `--theme dark --scale 150`. `cargo jflib package`
 builds every style of `PACKAGE` into one setup and lets the user pick one at installation.
-The packages land in `target/jflib-package/`; the setup brings `pdn-host/` when it was built
-(`PACKAGE` `win_files`, a feature of `cargo-jflib` after 0.1.0). Keep the `licenses/` folder with
-the program; it holds the font and text-shaping notices.
+The packages land in `target/jflib-package/`. The setup is meant to bring `pdn-host/` when it was
+built (`PACKAGE` `win_files`), which needs a `cargo-jflib` newer than 0.2.2; until then the
+packages go without the host. Keep the `licenses/` folder with the program; it holds the font and
+text-shaping notices. Releases are built by GitHub Actions from a tag `vX.Y.Z`
+([docs/RELEASE.md](docs/RELEASE.md)).
 
 ## Plugins
 
@@ -243,7 +249,7 @@ JFPainter, use the `FileTypes` directory beside that executable.
 
 ### Original paint.net plugins
 
-The Windows setup includes a host that runs `Effect`/`PropertyBasedEffect`,
+A host next to the program on Windows runs `Effect`/`PropertyBasedEffect`,
 `BitmapEffect` and `GpuEffect` plugins with their PropertyBased forms, and
 `FileType`, `IFileTypeFactory` and `IFileTypeFactory2` plugins. It needs a local paint.net 5.1 installation and
 uses that installation's own runtime, so no separate .NET is required; Paint.NET assemblies
@@ -252,6 +258,10 @@ are not redistributed. Extract plugins into `Effects` (or a subfolder), `FileTyp
 PNAPI plugins and adds compatible entries to menus/file filters in the background;
 **Effekte > Paint.NET-Plugins** says when something is missing. See the
 [host setup and compatibility matrix](pdn-host/README.md).
+
+The host is not part of the 0.1.0 packages yet. Where the .NET SDK and paint.net are installed,
+`python tools/pdn_host.py --out "<JFPainter's folder>\pdn-host"` builds it next to an installed
+JFPainter.
 
 Paint.NET's slider controls, other application services and complete file-type save
 dialogs are not implemented: parameters appear in a plain property list with the plugin's

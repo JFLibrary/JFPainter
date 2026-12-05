@@ -1,7 +1,8 @@
-# tools/package.py: setup.exe (Windows) and .deb (Linux) of JFPainter
+# cargo jflib package: the setup (Windows), .deb, RPM, AppImage, Flatpak (Linux) and .dmg (macOS) of
+# JFPainter; docs/RELEASE.md says which of them a release carries
 display=JFPainter
 version=0.1.0
-publisher=JFLib
+publisher=Jakob Freund
 license=MIT
 summary=Bildbearbeitung mit Ebenen und Effekten
 description=Bildbearbeitung mit Ebenen, Effekten, PSD-Rasterebenen, dynamischen Bildpinseln und vielen Bildformaten, geschrieben in Rust mit JFLib.
@@ -10,13 +11,16 @@ categories=Graphics;2DGraphics;RasterGraphics;
 deb_name=jfpainter
 # Flatpak, AppStream and the MSIX identity: the author's apps use jfreund.org (docs/PACKAGING.md)
 app_id=org.jfreund.JFPainter
-homepage=https://github.com/JFLibrary/JFPainter
+homepage=https://painter.jfreund.org
+# the Flatpak runtime, pinned: the release workflow installs exactly this one before packaging
+flatpak_runtime=org.freedesktop.Platform//26.08
 default_win=winui
 default_linux=kde
 styles=winui classic macos kde
 # the host for original paint.net plugins next to the program (Windows; python tools/pdn_host.py
 # --out build/pdn-host builds it where the .NET SDK and paint.net exist; without it the packages
-# go without the host, and the program's menu says so)
+# go without the host, and the program's menu says so).  cargo-jflib 0.2.2 does not know this key
+# yet (it is on JFLib's branch cargo-jflib-files), so the setups of 0.1.0 have no host
 win_files=?build/pdn-host|pdn-host
 # "Open with" for these types (no "own": JFPainter does not take them over); a second start
 # opens its files as tabs of the running window (AF_SINGLE_INSTANCE)

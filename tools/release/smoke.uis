@@ -1,0 +1,26 @@
+# smoke.uis -- the release workflow's smoke test of an installed JFPainter (docs/RELEASE.md),
+# started in the checkout's folder as
+#   JFPainter --lang de --open tests/fixtures/a6_photo.png --script tools/release/smoke.uis
+# It runs headless: the PNG of the command line is decoded bit for bit (the layer hash of
+# tests/fx_menu.uis), Farben umkehren gives efftest's result, Strg+Z restores the layer, and
+# Hilfe > Info opens and closes.  A line that fails ends the program with an exit code other than 0.
+size 1280 800
+theme light
+expect tab:"a6_photo.png" selected
+cmd 995 0
+expect #9990 text "2cc39813e097b672"
+# Korrekturen > Farben umkehren (invert_colors)
+cmd 388
+cmd 995 0
+expect #9990 text "1342031e2af02d7a"
+key ctrl+z
+cmd 995 0
+expect #9990 text "2cc39813e097b672"
+# Hilfe > Info (tests/info.uis)
+click #711
+expect menuitem:"Info" enabled
+click menuitem:"Info"
+expect window 24680 open
+expect text:"JFPainter" exists
+click button:"Schließen"
+expect window 24680 closed
