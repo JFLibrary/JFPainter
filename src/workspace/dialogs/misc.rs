@@ -27,7 +27,22 @@ const WINID_INFO: u32 = WINID_DLG0 + 0x58; // 0x6068
 const ID_INFO_COPY: u32 = ID_DLG_MISC + 2;
 const ID_INFO_DIAG: u32 = ID_DLG_MISC + 3;
 const DIAG_CAP: usize = 4096;
-const S_ARCH: &str = if cfg!(target_arch = "wasm32") { "WebAssembly" } else if cfg!(windows) { "Windows, x64" } else { "Linux, x86-64" };
+/// the system and processor in Hilfe > Info ("Version 0.1.0 (Windows, x64)")
+const S_ARCH: &str = if cfg!(target_arch = "wasm32") {
+    "WebAssembly"
+} else if cfg!(windows) {
+    if cfg!(target_arch = "aarch64") { "Windows, ARM64" } else { "Windows, x64" }
+} else if cfg!(target_os = "macos") {
+    if cfg!(target_arch = "aarch64") { "macOS, Apple silicon" } else { "macOS, Intel" }
+} else if cfg!(target_os = "ios") {
+    "iOS"
+} else if cfg!(target_os = "android") {
+    if cfg!(target_arch = "aarch64") { "Android, ARM64" } else { "Android, x86-64" }
+} else if cfg!(target_arch = "aarch64") {
+    "Linux, ARM64"
+} else {
+    "Linux, x86-64"
+};
 
 /// the state of dlg_misc.s (its g_* globals)
 pub(crate) struct Misc {
@@ -85,7 +100,7 @@ pub(crate) fn misc_frame(p: &mut Pn, ui: &mut Ui) {
         ui.text(TS_BODY_STRONG, &v);
         ui.text(
             TS_BODY | TX_WRAP,
-            crate::preferences::localization::tr("JFPainter ist eine Bildbearbeitung in Rust auf Basis von JFLib. Ebenen, Auswahlwerkzeuge, Bildformate, Schriften, Effekte und Oberfläche werden von JFLib bereitgestellt. Die Anwendung unterstützt Windows, Linux und WebAssembly."),
+            crate::preferences::localization::tr("JFPainter ist eine Bildbearbeitung in Rust auf Basis von JFLib. Ebenen, Auswahlwerkzeuge, Bildformate, Schriften, Effekte und Oberfläche werden von JFLib bereitgestellt. Sie läuft unter Windows, Linux und macOS, im Browser und auf Android."),
         );
         ui.text(
             TS_CAPTION | TX_WRAP | TX_SECONDARY,

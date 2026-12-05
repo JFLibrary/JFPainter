@@ -71,8 +71,9 @@ const SEC_RECENT: &str = "RecentFiles";
 const SEC_HIST: &str = "History";
 const SEC_PERF: &str = "Performance";
 
-/// s_pn_version
-pub(crate) const PN_VERSION: &str = "0.7";
+/// s_pn_version: the version of Cargo.toml (= PACKAGE's, tools/release/release.py keeps them
+/// equal), shown in Hilfe > Info and compared with the release tags by update_check.py
+pub(crate) const PN_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// tool_names: TOOL_* order (pn_tool.inc)
 pub(crate) static TOOL_NAMES: [&str; TOOL_COUNT as usize] = [
