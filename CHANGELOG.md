@@ -8,6 +8,8 @@ prepare X.Y.Z` turns `[Unreleased]` into a release and raises the version in `PA
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 The first release of JFPainter, a raster image editor written in Rust with
 [JFLib](https://jflib.org) 0.2.2. Until November 2026 it was called PaintCraft and lived in the
 JFLib repository, where it had no releases; its settings do not carry over.
