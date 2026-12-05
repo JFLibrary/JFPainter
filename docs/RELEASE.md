@@ -1,8 +1,8 @@
 # Releasing JFPainter
 
 As of 2026-12-05: the pipeline is in place (`.github/workflows/release.yml`, `tools/release/`),
-0.1.0 is prepared and not tagged yet. It follows JFNetworker's pipeline, which has made its
-releases since 0.1.0 (19 November 2026).
+its first dry run on GitHub was green (section "Trial runs"), 0.1.0 is prepared and not tagged
+yet. It follows JFNetworker's pipeline, which has made its releases since 0.1.0 (19 November 2026).
 
 ## Goal
 
@@ -85,8 +85,8 @@ in the release notes.
 ## What you set up once
 
 1. **Environment** `release` (GitHub › JFPainter › Settings › Environments): yourself as *required
-   reviewer*, deployment branches and tags limited to `main` and `v*`. Without it GitHub creates
-   an environment of that name on the first run, without protection.
+   reviewer*, deployment branches and tags limited to `main` and `v*`. The first dry run created it
+   without protection (2026-12-05), so these two settings are still to be made.
 2. **Secrets** in it: the five Apple secrets of JFNetworker's environment (GitHub does not show
    secrets again, so they are entered once more, from the Mac mini's keychain export and the
    App Store Connect key). Optional: the GPG subkey.
@@ -113,3 +113,17 @@ each; nothing signed, as expected. The setup in the installer's test mode with `
 `JFPainter.exe`, `licenses/`, `uninstall.exe`; `smoke.uis` passed; uninstalled without a rest.
 The KDE AppImage in WSL (Ubuntu 24.04) without `DISPLAY` and `WAYLAND_DISPLAY`: `smoke.uis`
 passed headless, and the same script with a wrong hash ended with exit code 1.
+
+### On GitHub (2026-12-05, run 47520649090, "Run workflow" on 61b31fb, without secrets)
+
+All five jobs green in 18 minutes: `check` 5 s, Linux 11 min, macOS 11 min, Windows 17 min (four
+style builds of under 3 minutes after the first), `publish` 23 s. The files: `JFPainter_Setup.exe`
+25.8 MB (four styles), `jfpainter_0.1.0_amd64.deb` 21.7 MB, `jfpainter-0.1.0-1.x86_64.rpm`
+18.0 MB, `JFPainter-0.1.0-universal.dmg` 11.5 MB (x86_64 + arm64, ad hoc), the KDE AppImage
+7.7 MB, `JFPainter-0.1.0-x86_64.flatpak` 4.3 MB. `smoke.uis` passed on the setup (test mode,
+uninstalled without a rest), the `.deb` and the RPM in Fedora 44 with each of the four styles'
+programs, the RPM in openSUSE Tumbleweed, the AppImage, the Flatpak in its sandbox and the dmg
+natively and under Rosetta. The downloaded files match `SHA256SUMS`, `gh attestation verify`
+accepts the setup, and the setup installed here in test mode registers "JFPainter", 0.1.0,
+"Jakob Freund" and shows "Version 0.1.0 (Windows, x64)" in Hilfe › Info. The notes have the
+CHANGELOG section with the download table.
