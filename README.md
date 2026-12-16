@@ -12,7 +12,7 @@ in the JFLib repository (`apps/PaintCraft`).
 
 Use it for drawing, photo editing, compositing, and converting images between
 formats. For a smaller drawing program, see
-[Kritzel](https://github.com/JFLibrary/JFLib/tree/main/apps/Kritzel).
+[Kritzel](https://github.com/JFLibrary/Kritzel).
 
 **Download:** the [releases](https://github.com/JFLibrary/JFPainter/releases) have a setup for
 Windows, a `.dmg` for macOS (Apple silicon and Intel), and a `.deb`, an RPM, an AppImage and a
@@ -333,4 +333,4 @@ remaining work; it does not claim complete Paint.NET or Photoshop parity.
 - [Text-shaping dependency notices](https://github.com/JFLibrary/JFLib/blob/main/lib/text_shape/NOTICE.md) (JFLib)
 - [Native plugin development](plugins/README.md)
 - [Packaging with `cargo jflib package`](https://github.com/JFLibrary/JFLib/blob/main/lib/cargo_jflib/README.md) (JFLib)
-- [Kritzel: the smaller drawing app](https://github.com/JFLibrary/JFLib/tree/main/apps/Kritzel) (JFLib)
+- [Kritzel: the smaller drawing app](https://github.com/JFLibrary/Kritzel)
