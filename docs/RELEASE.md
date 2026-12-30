@@ -1,8 +1,8 @@
 # Releasing JFPainter
 
-As of 2026-12-05: the pipeline is in place (`.github/workflows/release.yml`, `tools/release/`),
-its first dry run on GitHub was green (section "Trial runs"), 0.1.0 is prepared and not tagged
-yet. It follows JFNetworker's pipeline, which has made its releases since 0.1.0 (19 November 2026).
+As of 2026-12-30: the pipeline is in place (`.github/workflows/release.yml`, `tools/release/`),
+its dry runs on GitHub were green (section "Trial runs"), 0.1.0 is prepared and not tagged yet. It
+follows JFNetworker's pipeline, which has made its releases since 0.1.0 (19 November 2026).
 
 ## Goal
 
@@ -64,6 +64,7 @@ versions, MSIX, the plugins in `plugins/`.
      style) and openSUSE Tumbleweed, the Flatpak bundle in its sandbox (Linux); the `.dmg`
      mounted, `spctl -a` must say "source=Notarized Developer ID" when it is notarized, the
      program native and under Rosetta (macOS).
+   - **The licence texts** of the fonts and the Rust crates must be in every package.
    - `publish`: `SHA256SUMS` (+ GPG signature), `actions/attest-build-provenance` for every file,
      a draft on GitHub with the CHANGELOG section (`release.py notes`: download table, the note
      about the unsigned setup and SmartScreen, checksum and attestation).
@@ -102,6 +103,7 @@ Claude does not handle passwords or keys; entering the secrets is yours.
 | 3 | No RPM signature, no apt/dnf/Flatpak repository: no updates through the package manager | as JFNetworker (its gaps 12 and 13) |
 | 4 | The program's version was a constant "0.7", and Hilfe › Info said "Linux, x86-64" on every system but Windows and the browser | done: `PN_VERSION` is `CARGO_PKG_VERSION` (Hilfe › Info, crash reports, update check); Info names macOS, iOS, Android and ARM64, and its sentence about the systems includes macOS, the browser and Android |
 | 5 | The `.deb` names `nobody@localhost` as maintainer | as JFNetworker: `maintainer=` in `PACKAGE` when there is an address for it |
+| 6 | cargo-jflib 0.2.2 left the licence texts out of the macOS `.app` (the OFL of the fonts and the MIT licences of the crates ask for them in every copy) | done: cargo-jflib 0.2.3 puts them in, and the smoke test of every package looks for them |
 
 ## Trial runs
 
@@ -127,3 +129,10 @@ natively and under Rosetta. The downloaded files match `SHA256SUMS`, `gh attesta
 accepts the setup, and the setup installed here in test mode registers "JFPainter", 0.1.0,
 "Jakob Freund" and shows "Version 0.1.0 (Windows, x64)" in Hilfe › Info. The notes have the
 CHANGELOG section with the download table.
+
+### On GitHub (2026-12-30, run 52823838242, "Run workflow" on aa386cf, JFLib 0.2.3, without secrets)
+
+All five jobs green in 19 minutes: Linux 12 min, macOS 15 min, Windows 18 min. The files:
+`JFPainter_Setup.exe` 26.0 MB, the `.deb` 21.9 MB, the RPM 18.1 MB, the dmg 12.0 MB, the KDE AppImage
+7.8 MB, the Flatpak 4.3 MB. The same smoke tests as on 2026-12-05 passed, and GitHub has an
+attestation of aa386cf for each of the six files. This run did not look for the licence texts yet.

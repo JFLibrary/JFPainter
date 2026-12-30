@@ -36,6 +36,9 @@ setup.
   Photoshop's `.psb` is opened.
 - Native plugins (PNAPI) for effects, adjustments, file types and shapes on Windows and Linux
   (x86-64); G'MIC-Qt as a separate program.
+- Every package carries the licence texts of its fonts and Rust crates: `licenses/` beside the
+  program on Windows, `share/doc/jfpainter/licenses/` on Linux, `Contents/Resources/licenses/` in
+  the macOS app.
 - Four looks, JFLib's WinUI, Classic, macOS and KDE styles, each light or dark; the interface is
   German, English and French in large part.
 - Packages: a setup for Windows, a `.deb`, an RPM, an AppImage and a Flatpak bundle for Linux and

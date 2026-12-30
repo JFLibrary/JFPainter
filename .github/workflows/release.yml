@@ -12,7 +12,8 @@
 # Windows is not signed yet (no certificate): the release notes say so.
 #
 # The smoke test of every package: the installed program opens tests/fixtures/a6_photo.png and runs
-# tools/release/smoke.uis headless (decoding, an effect, undo, a dialog).
+# tools/release/smoke.uis headless (decoding, an effect, undo, a dialog).  The licence texts of the
+# fonts and of the Rust crates have to be in every package.
 name: Release
 
 on:
@@ -89,6 +90,7 @@ jobs:
           target/jflib-package/JFPainter_Setup.exe --script tools/release/inst.uis --dir "$(cygpath -w "$T/inst")"
           test -f "$T/inst/JFPainter.exe"
           "$T/inst/JFPainter.exe" $SMOKE
+          grep -rq "Selawik" "$T/inst/licenses" || { echo "no licence texts in the setup"; exit 1; }
           "$T/inst/uninstall.exe" --uninstall --script tools/release/un.uis
           sleep 5
           if [ -n "$(ls -A "$T/inst" 2>/dev/null)" ]; then ls -la "$T/inst"; echo "uninstall left files"; exit 1; fi
@@ -153,6 +155,12 @@ jobs:
           F="$P/org.jfreund.JFPainter.flatpak"
           # cargo jflib package only notes a format whose tool is missing: here that is an error
           for f in "$D" "$R" "$A" "$F"; do test -f "$f" || { echo "missing: $f"; exit 1; }; done
+          # the licence texts, by the packages' file lists (containers install no documentation)
+          licences() { grep "licenses/jflib-style-assets-[0-9.]*/OFL-Selawik.txt" || { echo "no licence texts in $1"; exit 1; }; }
+          dpkg-deb -c "$D" | licences "$D"
+          rpm -qlp "$R" | licences "$R"
+          chmod +x "$A"
+          (cd "$(mktemp -d)" && "$OLDPWD/$A" --appimage-extract >/dev/null && find squashfs-root -type f) | licences "$A"
           # the .deb: installed (debconf takes the default style), every style's program, removed
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "./$D"
           test "$(readlink -f /usr/bin/jfpainter)" = /usr/lib/jfpainter/JFPainter-kde
@@ -160,7 +168,6 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get remove -y jfpainter
           test ! -e /usr/bin/jfpainter
           # the AppImage (no FUSE: extracted and run)
-          chmod +x "$A"
           "./$A" --appimage-extract-and-run $SMOKE
           # the RPM in Fedora: installed with its dependencies (update-alternatives), every style, removed
           docker run --rm -v "$PWD:/src:ro" -w /src fedora:44 bash -ec "
@@ -178,6 +185,7 @@ jobs:
             test ! -e /usr/lib/jfpainter && test ! -e /usr/bin/jfpainter"
           # the Flatpak bundle: installed, run in its sandbox (the checkout read-only), removed
           flatpak install --user -y --noninteractive --bundle "$F"
+          find "$(flatpak info --user --show-location org.jfreund.JFPainter)/files" -type f | licences "$F"
           dbus-run-session -- flatpak run --user --filesystem="$PWD:ro" org.jfreund.JFPainter \
             --lang de --open "$PWD/tests/fixtures/a6_photo.png" --script "$PWD/tools/release/smoke.uis"
           flatpak uninstall --user -y --noninteractive org.jfreund.JFPainter
@@ -267,6 +275,7 @@ jobs:
             grep -q "source=Notarized Developer ID" /tmp/spctl.txt
           fi
           "$A/Contents/MacOS/JFPainter" $SMOKE
+          test -f "$A"/Contents/Resources/licenses/jflib-style-assets-*/OFL-Selawik.txt || { echo "no licence texts in the dmg"; exit 1; }
           # the Intel part under Rosetta (the runners come without it)
           if ! arch -x86_64 /usr/bin/true 2>/dev/null; then
             sudo softwareupdate --install-rosetta --agree-to-license >/dev/null || true
