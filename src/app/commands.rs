@@ -611,7 +611,7 @@ static M_FX_DISTORT: [Mi; 9] = [
     Mi::Cmd(CMD_FX_BULGE),
 ];
 
-/// pn_cmd_set(id, flags) -- CF_DISABLED | CF_CHECKED | CF_HIDDEN of a command.  Call it from
+/// pn_cmd_set(id, flags) -- CF_DISABLED | CF_CHECKED | CF_CHECKABLE | CF_HIDDEN of a command.  Call it from
 /// MOD_states (start of the frame); a change requests another pass.
 pub(crate) fn pn_cmd_set(ui: &mut Ui, id: u32, flags: u32) {
     if ui.cmd_flags(id) != flags {

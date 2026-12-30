@@ -19,7 +19,7 @@ default_linux=kde
 styles=winui classic macos kde
 # the host for original paint.net plugins next to the program (Windows; python tools/pdn_host.py
 # --out build/pdn-host builds it where the .NET SDK and paint.net exist; without it the packages
-# go without the host, and the program's menu says so).  cargo-jflib 0.2.2 does not know this key
+# go without the host, and the program's menu says so).  cargo-jflib 0.2.3 does not know this key
 # yet (it is on JFLib's branch cargo-jflib-files), so the setups of 0.1.0 have no host
 win_files=?build/pdn-host|pdn-host
 # "Open with" for these types (no "own": JFPainter does not take them over); a second start

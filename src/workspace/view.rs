@@ -603,8 +603,8 @@ pub(crate) fn view_overlay_remove(p: &mut Pn, f: Overlay, ctx: usize) {
 /// view_states() -- toggles, unit radio items, zoom limits
 pub(crate) fn view_states(p: &mut Pn, ui: &mut Ui) {
     let v = &p.view;
-    pn_cmd_set(ui, CMD_GRID, if v.grid { CF_CHECKED } else { 0 });
-    pn_cmd_set(ui, CMD_RULERS, if v.rulers { CF_CHECKED } else { 0 });
+    pn_cmd_set(ui, CMD_GRID, CF_CHECKABLE | if v.grid { CF_CHECKED } else { 0 });
+    pn_cmd_set(ui, CMD_RULERS, CF_CHECKABLE | if v.rulers { CF_CHECKED } else { 0 });
     for u in 0..3u32 {
         pn_cmd_set(ui, CMD_UNIT_PX + u, if u == v.units { CF_CHECKED } else { 0 });
     }

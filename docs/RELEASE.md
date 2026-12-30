@@ -97,7 +97,7 @@ Claude does not handle passwords or keys; entering the secrets is yours.
 
 | | Gap | State |
 |---|---|---|
-| 1 | The paint.net host (`pdn-host/`) is not in the setup: `PACKAGE` `win_files` needs a cargo-jflib newer than 0.2.2 (JFLib's branch `cargo-jflib-files`), and building the host needs an installed paint.net | 0.1.0 goes without it (decided 2026-12-05); the CHANGELOG says how to add it by hand. Later: cargo-jflib with `win_files`, paint.net in the Windows job |
+| 1 | The paint.net host (`pdn-host/`) is not in the setup: `PACKAGE` `win_files` needs a cargo-jflib that knows it, 0.2.3 does not (JFLib's branch `cargo-jflib-files`), and building the host needs an installed paint.net | 0.1.0 goes without it (decided 2026-12-05); the CHANGELOG says how to add it by hand. Later: cargo-jflib with `win_files`, paint.net in the Windows job |
 | 2 | The Windows setup is not signed | as JFNetworker: a cloud signing service later (SignPath Foundation or Azure Trusted Signing) |
 | 3 | No RPM signature, no apt/dnf/Flatpak repository: no updates through the package manager | as JFNetworker (its gaps 12 and 13) |
 | 4 | The program's version was a constant "0.7", and Hilfe › Info said "Linux, x86-64" on every system but Windows and the browser | done: `PN_VERSION` is `CARGO_PKG_VERSION` (Hilfe › Info, crash reports, update check); Info names macOS, iOS, Android and ARM64, and its sentence about the systems includes macOS, the browser and Android |

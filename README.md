@@ -222,7 +222,7 @@ The style is chosen when building: the environment variable `JFLIB_STYLE` (`winu
 can be selected when launching, for example `--theme dark --scale 150`. `cargo jflib package`
 builds every style of `PACKAGE` into one setup and lets the user pick one at installation.
 The packages land in `target/jflib-package/`. The setup is meant to bring `pdn-host/` when it was
-built (`PACKAGE` `win_files`), which needs a `cargo-jflib` newer than 0.2.2; until then the
+built (`PACKAGE` `win_files`), which `cargo-jflib` 0.2.3 cannot do yet; until then the
 packages go without the host. Keep the `licenses/` folder with the program; it holds the font and
 text-shaping notices. Releases are built by GitHub Actions from a tag `vX.Y.Z`
 ([docs/RELEASE.md](docs/RELEASE.md)).

@@ -11,7 +11,8 @@ writes to address 0x10 (crash_test), with `--crash-dir <out>/crash_check/<target
     beim Schreiben an Adresse 0x10), RAX = 0x10, the registers, the diagnostics part
   * the call chain, resolved with the linker's map of the program: jflib-build has the linker
     write it as program.map into the build script's OUT_DIR (target/[TRIPLE/]debug/build/
-    JFPainter-*/out/; of several the one written together with the program is taken).  Names
+    JFPainter-*/out/, with a newer Cargo JFPainter/*/out/; of several the one written together
+    with the program is taken).  Names
     are demangled (Rust v0, as LLVM prints them; lld-link writes them mangled, ld.lld
     demangled), return addresses are looked up at the call instruction before them, and the
     chain must start plat::crash_test <- jfpainter::diagnostics::a1_diag_cmd <-
@@ -57,7 +58,8 @@ def map_path(target, release=False):
     """the linker's map of jfp.exe(target): program.map in the OUT_DIR of JFPainter's build
     script (jflib-build), the one written closest in time to the program"""
     exe = jfp.exe(target, release)
-    maps = list((jfp.target_dir(target, release) / "build").glob("JFPainter-*/out/program.map"))
+    build = jfp.target_dir(target, release) / "build"
+    maps = [m for g in ("JFPainter-*", "JFPainter/*") for m in build.glob(g + "/out/program.map")]
     if not exe.exists() or not maps:
         return None
     t = exe.stat().st_mtime

@@ -70,12 +70,13 @@ dependencies = [
 
 [[package]]
 name = "jflib"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e255ca64165b157d9222ee2f35697e866de54be054df7c39f4d37c885516eaa"
+checksum = "8bdb9ccb9d29b11c084b6bbf4fa76d0702d65beb67986312cc1c0e10d05e4c3b"
 dependencies = [
  "jflib-agent-core",
  "jflib-agent-io",
+ "jflib-anim",
  "jflib-archive",
  "jflib-base",
  "jflib-cas",
@@ -123,6 +124,7 @@ dependencies = [
  "jflib-img-tiff",
  "jflib-img-webp",
  "jflib-netchan",
+ "jflib-netfs",
  "jflib-netio",
  "jflib-netpkt",
  "jflib-pdf",
@@ -145,15 +147,16 @@ dependencies = [
  "jflib-text-shape",
  "jflib-ui",
  "jflib-update",
+ "jflib-voice",
  "jflib-wgsl",
  "jflib-x509",
 ]
 
 [[package]]
 name = "jflib-agent-core"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0e54e4d387698b2df6ecbe521d4eae919cbfd6121517e1674ec9ea53b9f93a7f"
+checksum = "83c25075f7a7d9e9e44f940a92929203971086f64b369e461706341942ac717d"
 dependencies = [
  "jflib-formats",
  "jflib-rt",
@@ -161,9 +164,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-agent-io"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "254de0a99bb38cdca078698905e7effaf2e3367ae2bf20bedf40fa507c5ce972"
+checksum = "2a53986f5d828ef89eb2b1df203a0d558f5e7ac52256251472c165c41a327ada"
 dependencies = [
  "jflib-agent-core",
  "jflib-plat",
@@ -171,10 +174,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "jflib-archive"
-version = "0.2.2"
+name = "jflib-anim"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b490912d0702ec7d87ac4813c692b22e43faa0a076493e21b2e0494f8e86e0d0"
+checksum = "b31c3e54617a1b10d506c5a5d854d86c07ec7d9a03acabfdb7266688c7cc0e2d"
+dependencies = [
+ "jflib-gltf",
+ "jflib-physics",
+]
+
+[[package]]
+name = "jflib-archive"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b3764354b0d864842908e58f05ff03bb26286cd73261d3e1d7a249de4c9f215"
 dependencies = [
  "jflib-compress",
  "jflib-formats",
@@ -184,9 +197,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-base"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4eeb34afe9949c68d49413c6e1e29cef7795e9e29b63d2916f34046e7781a5c9"
+checksum = "3d71c0265211ae6b739696ebc49590f77822f0e3164cf4c12cd76fa431928c8f"
 dependencies = [
  "jflib-formats",
  "jflib-plat",
@@ -195,31 +208,32 @@ dependencies = [
 
 [[package]]
 name = "jflib-build"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f837eb67c1de36d21bbe2d4a637e1b10557a76e034074da2ae2622da80b86979"
+checksum = "b189bd692af544b5d14c89454044e2008ecb15849546ae92195fdd73efb8dd2b"
 dependencies = [
  "jflib-compress",
 ]
 
 [[package]]
 name = "jflib-cas"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7734fa39597f719a8c10a9475a2bd442a934c981251072834ce3a627193b0f5c"
+checksum = "b509adf781f4a70d539fb85299f7ce47ac7576436d6b149c4a72283f775d8faf"
 dependencies = [
  "jflib-compress",
  "jflib-crypto",
  "jflib-formats",
+ "jflib-netfs",
  "jflib-plat",
  "jflib-rt",
 ]
 
 [[package]]
 name = "jflib-cidmap"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "065d59a4c10d31abcdbe834e89052f0275e1f991111ffbe6002d23733ac09500"
+checksum = "916a3c5037d23c3a6aa2836be9e9375a8b3ad4b77f452fa04222871fff2b049a"
 dependencies = [
  "jflib-compress",
  "jflib-rt",
@@ -227,22 +241,23 @@ dependencies = [
 
 [[package]]
 name = "jflib-compress"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17fd60ff2a53ed688c58f2c48ccc35f0ba2ffa2a82a2a60704ad16a5659b846a"
+checksum = "62754f0121867e0e1e8233cb0a71da9c346c7b8e5a8ed728784b1bf727636f58"
 
 [[package]]
 name = "jflib-crypto"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a170814e73319c0069f818d7ece9e55d47ca5dd978467db6a48e2333b657ff32"
+checksum = "0312528f6614c2b923e60d9920cae8847db36b86bbb9ba09e9a5d902c659d263"
 
 [[package]]
 name = "jflib-datastore"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9b032d302df2aa1aaf33bfe5098a62701f1e8a35ba30ccc7356dca611e16d99"
+checksum = "9f368f2243d6977c2b16add649b7789a5bb5741115fbae3d1ec2ee5cdac24c35"
 dependencies = [
+ "jflib-compress",
  "jflib-crypto",
  "jflib-formats",
  "jflib-plat",
@@ -251,15 +266,15 @@ dependencies = [
 
 [[package]]
 name = "jflib-datetime"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30fe38e317c669d0066c29fa93c12180edd38625f62432419b3a80eb21a60443"
+checksum = "ab91a3aa8e70d5b708e05cae889e27a22b0951bd2649030bda24bf9a97006bd3"
 
 [[package]]
 name = "jflib-diagram-core"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39c56d1ff8d1b420211909d1cd32480aea343196c5df34ca8f4c73742d502f06"
+checksum = "81a52b158529e7e57e2460972b8e95e0e291e9467a7f1598695f2860d399b693"
 dependencies = [
  "jflib-formats",
  "jflib-geom",
@@ -267,9 +282,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-diagram-io"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e752cf367d028818a0e19b36c82d7c023b4d0e1aa58efd04e3bc35cbe1939af"
+checksum = "f90ee20edc63a61ff6872f1f819c914846648d22dc92b41e1486f788297ccdb2"
 dependencies = [
  "jflib-archive",
  "jflib-diagram-core",
@@ -278,9 +293,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-diagram-view"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f6803e1e41c5eaef499e0b8c1ad828ab7076cab31f9643817730064d3d7764"
+checksum = "41cb983a525be0d8ac78db204a976bb60fc0f0d3f9148b19bac6091408887594"
 dependencies = [
  "jflib-diagram-core",
  "jflib-gfx",
@@ -295,9 +310,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-doc-core"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93f492bfcd391d48b45cd2f5c4f157dcaff703c5033c3577c130041a8a31e77d"
+checksum = "58118c89dfad1127369c2e4be8136a752a6d6811296488b5daed20111e7b7d05"
 dependencies = [
  "jflib-formats",
  "jflib-rt",
@@ -305,9 +320,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-doc-io"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "845ab59211e32521f8f4b8673bd7367732f0a536f38197ecd82d8adef90c0e91"
+checksum = "314feb2de6d1d4120d0e95260a19b9a9ee4e1d1120b31d4a81f8433286176f35"
 dependencies = [
  "jflib-archive",
  "jflib-doc-core",
@@ -318,9 +333,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-doc-layout"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c31945a039d3b6495364467bbfb6e1cd7e97b0ac5f862d97edbaa1d8d293a9c"
+checksum = "2eb692843d02172115b5fb30ed24a95557c346622f105b9c00cdf517e0af5e8f"
 dependencies = [
  "jflib-doc-core",
  "jflib-rt",
@@ -328,9 +343,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-doc-view"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9351ea52b097b164dde547ae69498a274d6fd62b4be4e57c7d1fbb0e6af11f1c"
+checksum = "926a949a6163c49643b1d0ef9cac41ad31e01843e408bba5162a2cbe09d6fa1a"
 dependencies = [
  "jflib-doc-core",
  "jflib-doc-layout",
@@ -342,18 +357,18 @@ dependencies = [
 
 [[package]]
 name = "jflib-dxf"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "21b575ae14cb0cd9fd57dfc2cab6bf6a7eeb0fe99f721575df6a939f83372645"
+checksum = "7d9086ad0c51f9ee844bc3a0c2a6aed014e0f977741a52f950c89c846307e199"
 dependencies = [
  "jflib-formats",
 ]
 
 [[package]]
 name = "jflib-eapm"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26028dd9b684398eb339a08e5f1736113cf226727eae4ab2c786869d83a701b8"
+checksum = "fdcfa9b619901136856b7830f5e5129faedddbe736f5dc94fd0059697457e82a"
 dependencies = [
  "jflib-crypto",
  "jflib-netpkt",
@@ -361,15 +376,15 @@ dependencies = [
 
 [[package]]
 name = "jflib-formats"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29a6c15c649400a58a3b90ccb815a2908a77b6e2a26ca572cf04e04d4d67553d"
+checksum = "8dc1ae57ec9cce4bceff57ccc73b2b2d748fec0e0d36ed1cac7818d901689250"
 
 [[package]]
 name = "jflib-fx"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "876a01b4a4de1e3528760e43a0b910bea568cee6dd1e9aa1a2817042a71f8103"
+checksum = "602edd3487456d369af7b8454b0b331ceedf9e5362e10b8802a4666415a3a149"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -380,11 +395,12 @@ dependencies = [
 
 [[package]]
 name = "jflib-game"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e0b01110140a9b4e35b05819ccc5680c986ec3469a2629ec55275c5fac92934e"
+checksum = "a380688eab15b917fd51ea7976a9ec34321a9d2699b7ca4c28655971d84ae7f1"
 dependencies = [
  "jflib-base",
+ "jflib-compress",
  "jflib-netchan",
  "jflib-physics",
  "jflib-plat",
@@ -393,10 +409,11 @@ dependencies = [
 
 [[package]]
 name = "jflib-game-render3d"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08a9a4bbd9fde41a36e3a6ac02261e11c55aede1cc3fc0ae2b124e16c510cff7"
+checksum = "ee9dffdeafd9530c1c446b49a0cbfa7b24109f5e89dc315732f7c00e2fae2900"
 dependencies = [
+ "jflib-anim",
  "jflib-game",
  "jflib-gltf",
  "jflib-gpu",
@@ -408,18 +425,18 @@ dependencies = [
 
 [[package]]
 name = "jflib-geom"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7f436f34f5102ba6ef34bce53d6b57145e31310f4f33ab425276b4f69a7c401"
+checksum = "7180c4cecc95eee5c9fd32cfdbb6d9b5deef136059cddc4f60ab9f74ff65fe94"
 dependencies = [
  "jflib-rt",
 ]
 
 [[package]]
 name = "jflib-gfx"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff14f2fe097e4cc3cdce939b32fcd54844a1deb266b4d277f25c5f6db672c6ac"
+checksum = "827db08bacc2190b8987c237dba35f85a6934e9b24f1870280df797681760892"
 dependencies = [
  "jflib-modrt",
  "jflib-rt",
@@ -428,9 +445,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-gltf"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1643d48b12e8bf569b228f1fe0a73f2d3e81075f8a4bee27727e5ccf94948fb3"
+checksum = "8b6836b8d11fe3c8574e4f9cad0f99cd4896810fc8eb1d3b1c1f57d4005d4d8f"
 dependencies = [
  "jflib-formats",
  "jflib-img-core",
@@ -440,9 +457,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-gpu"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d62f8e0d36ce52b0c68cf46f7f8a0403673983e40ef3abc92b1447b852f6ee25"
+checksum = "0f5e6575896d3326b779b808c70934678ed2911c62d604b3e6e5fca072225b7f"
 dependencies = [
  "jflib-plat",
  "jflib-rt",
@@ -451,9 +468,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-all"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d6de9a6beb296d4dce5c52166da57254ef4971a241889d3428f4d53142ec632"
+checksum = "6eafda3408e23915866917e8bc3fa0d6515ae1f8f1b1e5c500dc8a15430d4e2a"
 dependencies = [
  "jflib-gfx",
  "jflib-img-avif",
@@ -477,9 +494,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-av1"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a386c0d81a41fc011e477cb6476d27a50e7fb0e2d95fe63c5f7b69797c1ea6d1"
+checksum = "04e1c3052c431e48def4a924b5e839a9b5bb2490e18aa9e25161f7a8e2e553b0"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -490,9 +507,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-avif"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46c26f8a25c17b042411cbf9aa3b5db8b9de54a9232dfc951f8b83e46f31ce8e"
+checksum = "e95ffd1a64b4c49ff8dd0a1e7b648fc09c3f9b5cada83b13f6a79ae1c271468f"
 dependencies = [
  "jflib-gfx",
  "jflib-img-av1",
@@ -505,9 +522,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-bmp"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74244c6cf8793f7566f7c8122042a84ee7027df2687a7559d2765d3949f807cd"
+checksum = "91a70d2c6a912ebf4c8158e34c78782f0b5dbf9f40606f5d35b6c939717757a6"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -519,9 +536,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-core"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3c23691b3331ff18452ef44663a4a29467be4f492e50603a15ec58582a6da87"
+checksum = "8db1a3ba484684c0f41741c477d7754ed46394bd5adba217e308dfebb77c1e52"
 dependencies = [
  "jflib-compress",
  "jflib-gfx",
@@ -532,9 +549,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-dds"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e995286cb430b1180319270153e4f74a5e355f8fdee481f432db7b783e31312"
+checksum = "da739a99a836fdb420313cf7d2c16c17ad4e8919899c1bb999fc4bc837270e4e"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -545,9 +562,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-gif"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fad7fe12eba2294295742c142f7403c83d2d9ee18016e2f5180ef698022f5f86"
+checksum = "0f4cfd5f2de4e004f14800aa033b21a75f68078b697ebd21769c2d528f91d1ca"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -557,9 +574,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-heif"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8be7f6140508850f5b3bb8266df9c2a01d873f5a519aa09d6bfd06cfd9cb987c"
+checksum = "080296270b3f50e26503a998cc739f90d10c47bc87e7f8f7ae75e827992c4010"
 dependencies = [
  "jflib-gfx",
  "jflib-img-av1",
@@ -572,9 +589,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-hevc"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7a0c8a867711fac9dcd5f891b281256a831cedcd1caa6ace93cf0fb7e0f816e0"
+checksum = "1ee42de809f5b38a785b6057d71948d719ab7bb93bfe49f573783285019efe38"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -585,9 +602,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-jbig2"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "704cf225378f763d5220fdb66ad0dc66d81d090f3988c41713f6fe7d0f6c393e"
+checksum = "db376bf713a6c35c68d8532e9136ae2fba09e0d38b375c92cbd3377926c3daf8"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -596,9 +613,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-jp2"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bb9768a349492c298612e9ab435e80f07ba313a69e50d49324966ec5a1450548"
+checksum = "dfe7a6ea7e871fe023bed0b17185cca8fe93c0116e76232bc2e7db3c3eda4295"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -607,9 +624,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-jpeg"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d55475dd721e85d385dff4dac1a28a2465de7f6dcb89acf17eb06c037ed00c8"
+checksum = "c0425704c6bb7a1cbb4fef7036e5c632b4b6db27b52b45c5d3eff258673aaafe"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -620,9 +637,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-jxl"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aeacaad898dc716cd7da4f85b546da8404d6e18429e0c0d3e2101fa4cd4fb3b3"
+checksum = "9bb6d097afbb8743b0c2f0105ebcc74649d80555e51d5e24487edaa9935c2b69"
 dependencies = [
  "jflib-compress",
  "jflib-gfx",
@@ -637,9 +654,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-jxl-enc"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad2001a2aaeddb4b22ccb0b6d91fca4aff81eb4c2ecbcc7b2a15196e432a431b"
+checksum = "360fa5d140f0350d4aa51aca2bbcd85c321f630ce51d8a2c9867c421b1f057b7"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -654,9 +671,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-jxr"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75784c9bbb9a14e77f3137cb7c796577fa0520bdf703152e2b0faac1c5a049de"
+checksum = "96f2aef3f0cf695f9228fda8f9b97fbbdc6c7e2e5709d54bd0df535502313f99"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -667,9 +684,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-pdn"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27cc8bcd3fa4fd9c772a118d822e96b8542e17ff596b148f92b19ebb196f3722"
+checksum = "c34793984bae8b34edb1745884f856bb0c6456863c088f143508d57689f0d914"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -681,9 +698,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-png"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "950764f547e1e7dd271f8bdb6f67a0ad2e1477adc2a1575c7e5fecbfb337277a"
+checksum = "3d9c2646d1c5a47d65fc155201c11ff2db480d7ba9b430a27bee41f8b70b698d"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -693,9 +710,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-svg"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1bb515fb58227d7c2c638f3bbbb1b288bd7aaa174131ec1d73552baf2110fbcc"
+checksum = "d3c7231adf08bcb5afb152bfb15f69279bb58eed76512d3336b78940165c6b3d"
 dependencies = [
  "jflib-formats",
  "jflib-gfx",
@@ -705,9 +722,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-tga"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea31868ac3259db4a2104de62d46774af595bd0bc4f585c58f2d3d5e2ada9f61"
+checksum = "c50f63cd22621dc9730a936311f38ca5b5003f52d34368562f72b888d4cdeb17"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -717,9 +734,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-tiff"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35d26ce450e7517c27d77cc77c233cc58703dfd50618680e55a6c1064a26df71"
+checksum = "a7669588806d8bd3af68a991135ad7f16dab7cbff07f22951ba90822f9087415"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -731,9 +748,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-img-webp"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "101a22976687809c034ba979def02f696093f8e03d7f80b64497f23bcbe90d7e"
+checksum = "d9460d3231259a3246c8a1b6bc3750d9ab58fc197cfc258a97def750126f90f5"
 dependencies = [
  "jflib-gfx",
  "jflib-img-core",
@@ -743,24 +760,24 @@ dependencies = [
 
 [[package]]
 name = "jflib-modplat"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "829949726d21842ec040b7df2427782b67f5e73ff3d6762e25ddaf9b9079dc5b"
+checksum = "82e7ede2f1bdfd5c5bed96c2315167817d5e99c0c9acd60783d2107b6db32758"
 dependencies = [
  "jflib-modrt",
 ]
 
 [[package]]
 name = "jflib-modrt"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "586bd9370bc5d7e0ff1ac1a34c027f3ade4eae091ee94cca7912fe9f63abd8d0"
+checksum = "43964004fd3d38f255bfc17ac8abac51246bc7cbcf1927625c2a16359836248b"
 
 [[package]]
 name = "jflib-netchan"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b34cae8c1cac60739a24d1fb5fa2654e875afc98318ff9125ed8fe181655da7"
+checksum = "8dfd0a725992f80a02f55a881375b4690c5c0993f11f144d5d198adb33834ed5"
 dependencies = [
  "jflib-crypto",
  "jflib-netio",
@@ -769,10 +786,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "jflib-netio"
-version = "0.2.2"
+name = "jflib-netfs"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68b0dce96264a25d3b5a01af7ea9a52978c4546e4f31356a173c348a35f1c5c6"
+checksum = "869456acaab5459e94c601470992321c0855d75a565ec4d5e07c225f10200c27"
+dependencies = [
+ "jflib-crypto",
+ "jflib-datetime",
+ "jflib-formats",
+ "jflib-netio",
+ "jflib-netpkt",
+ "jflib-plat",
+ "jflib-rt",
+]
+
+[[package]]
+name = "jflib-netio"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec6a28cc0c5c4c10b55596f101435ac7441fead88e4d8e37d76926724f984f88"
 dependencies = [
  "jflib-compress",
  "jflib-crypto",
@@ -785,9 +817,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-netpkt"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddc3c0a95cdbf85cd12927956873129e826f1b300928a7e21ce369135a3b5e02"
+checksum = "4e079fd72775e8e8758d1a482f33e2995dc1a7cab3f2ac3395b01e81e89e2a29"
 dependencies = [
  "jflib-crypto",
  "jflib-x509",
@@ -795,9 +827,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-pdf"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91e0dbcb1a7e2408d51376924f1a0ccaadd335ce0b24aacedf88ce3672faab75"
+checksum = "0eb6cb9c79c806efa195d11da03821d22dbcf7963d221bd54abadf1a355d77ef"
 dependencies = [
  "jflib-cidmap",
  "jflib-compress",
@@ -811,22 +843,23 @@ dependencies = [
  "jflib-rt",
  "jflib-text",
  "jflib-text-shape",
+ "jflib-x509",
 ]
 
 [[package]]
 name = "jflib-physics"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9530d3c839e876e7fd860b09dbbc84ae45213e42f67b736e5485a5682fde4da8"
+checksum = "920ca4fae1683f8f0da0664cc9432b861f14fc907707137548a2a7102fb78a85"
 dependencies = [
  "jflib-rt",
 ]
 
 [[package]]
 name = "jflib-plat"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "904a8e82222f8aa8cee1bf2f29905b474f3783de952002323f5591b07732cc58"
+checksum = "58e303898baf72f419378e5729fe917114465a7064efa46bded753dabeb43fd9"
 dependencies = [
  "jflib-compress",
  "jflib-crypto",
@@ -835,9 +868,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-render2d"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1adc771d7224f7c1e14a4b6b28ba918b69694ed59b18af30d83c84b7a052c2f8"
+checksum = "4280e9f605f175935184987caf15cb60c58dde6f4489d337bf8dfb04dcfd54dd"
 dependencies = [
  "jflib-dxf",
  "jflib-gfx",
@@ -849,32 +882,35 @@ dependencies = [
 
 [[package]]
 name = "jflib-render3d"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6021e505d2054a1a1126a4ad5953eeb5fe229839f5b6108799b2eb6bbe48aa63"
+checksum = "5858de0707ba1101da0606266b32a6f587bad848c9905dfff96a7704cb859e70"
 dependencies = [
+ "jflib-compress",
+ "jflib-gfx",
  "jflib-gltf",
  "jflib-gpu",
+ "jflib-img-dds",
  "jflib-rt",
 ]
 
 [[package]]
 name = "jflib-rt"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "90acfbb588a49d60961e2abbd7dcb612bb26ae3aaaab1036f17267668253909c"
+checksum = "b8c61a2fba5487ee40a4b2e523258e3a5fad8a9cf032ab379d5a05e6feffd0c2"
 
 [[package]]
 name = "jflib-shader"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97f962a301196a082ad5e9e7d6f58fe903aa00650f6cea0b13cb88b7882a2b42"
+checksum = "d53f57cc264e074fbf4d5fcd38462c83c36b8b3d3124a1dc1d2ee99f6723bcfa"
 
 [[package]]
 name = "jflib-sheet-io"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea4e38fc747f1176972d876331ee6bc2769890eab96d500d32357e2936a9f6d5"
+checksum = "1e58d68763d557b00269f267ff4e2d6e475d3ae07b90601c95f3da76fb20f189"
 dependencies = [
  "jflib-archive",
  "jflib-base",
@@ -884,9 +920,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-simd"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "990a79560ca688a3ee35852230b1b625e1f0919f93608a42545b19276902224e"
+checksum = "022b8cb26b8107fb50c3beb8e6ed68b1768148360530da7b4c04ca6bb09c7f6e"
 dependencies = [
  "jflib-modrt",
  "jflib-rt",
@@ -894,9 +930,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-spell"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af0b509cb00b765d18e2f67a88b798517c2cd3742981c4a20e6b43ccfff26239"
+checksum = "ced5c361480a222947092d62a98261beb494292e4357883444c1c911b08120f9"
 dependencies = [
  "jflib-formats",
  "jflib-plat",
@@ -905,15 +941,15 @@ dependencies = [
 
 [[package]]
 name = "jflib-style-assets"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ccc15f6c85180630693ab76006ac6a8e9f5cb2b2068fc913c5c13e63ef258da5"
+checksum = "48c35f9ab695bd5e3e5f7e8293f26436c25a765675fbb2bb9e60c8e48bcd7d77"
 
 [[package]]
 name = "jflib-style-classic"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2f44ab247c7a9cb7b8d99742657642b4e531a27dc5b2d4085b1936719b9e4e1"
+checksum = "d567efb249baa3a23ab7eb8c0316ceb836c608486f32f2751124d841ef456f54"
 dependencies = [
  "jflib-style-assets",
  "jflib-ui",
@@ -921,9 +957,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-style-kde"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17a4bf92b66c45d90906a82cce7467eb26d3f76e8cc47ece6e0fe8dfe552fe2d"
+checksum = "8c34b0e0a841ad0cc3dcb4014a196b3a1fa4a135658b7aca793e5822c4ae7722"
 dependencies = [
  "jflib-style-assets",
  "jflib-ui",
@@ -931,9 +967,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-style-macos"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54b27bfbb26c5ee54644e282243dcc9559435903fe0a3d94f8b5ca3fd9cd7eed"
+checksum = "78df0a216500a0de65f68fc559b432938cb4035a952856b5198a7b4e38fc08d8"
 dependencies = [
  "jflib-style-assets",
  "jflib-ui",
@@ -941,9 +977,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-style-netlab"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "681e9d7d76a5f619a0c0849d28fdde5a1caa559bdc26396c0ff16f553a226555"
+checksum = "e10cee55a2c56df7b3ac988cde7cc1a6b0dccf4ea65a5065d162cc4ce3e5a78a"
 dependencies = [
  "jflib-text",
  "jflib-ui",
@@ -951,9 +987,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-style-winui"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2b06024ee93611ab97f72c21a0fca4cd155798b229ec6ce934e706ba3d75941"
+checksum = "9a9c6111a4f8f44c865c654498ce5829b0b54053940752eee25b06b80e820cbe"
 dependencies = [
  "jflib-style-assets",
  "jflib-ui",
@@ -961,9 +997,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-text"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae4bbcee2041d06873f23c9e62bf8bf247963bdb26a286a04522e9b6380871bb"
+checksum = "1d124244dff0eede889856f4e6469dce24dc7453dc2d3aad853d801799b07150"
 dependencies = [
  "jflib-base",
  "jflib-formats",
@@ -978,9 +1014,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-text-shape"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "594875cc58f43b97b9347160c39c68c078b59404a8070da38940ea5dc4940974"
+checksum = "e154f6eeec56d274e46439db1b86cb8ce28978c72506ac44f44026996863e346"
 dependencies = [
  "harfrust",
  "unicode-bidi",
@@ -989,9 +1025,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-ui"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a2cec51e917143ca95ca34ea3b3ef9cc48ad8006bfee1b1f5a2f619ed2d1f51"
+checksum = "0625b468b22752dc9bb207f84489674fc96e189a7a1eb1de7151207211d6a69d"
 dependencies = [
  "jflib-agent-core",
  "jflib-agent-io",
@@ -1012,9 +1048,9 @@ dependencies = [
 
 [[package]]
 name = "jflib-update"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd085be5061e7679518e30668f2b8c1faa87815287a43928a3ceeb6c544b81a5"
+checksum = "43e1d800d42bcf3b8571ac26a9c869b2680fc8c51e37c3089748d9f7fa2fd6f4"
 dependencies = [
  "jflib-crypto",
  "jflib-formats",
@@ -1024,19 +1060,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "jflib-wgsl"
-version = "0.2.2"
+name = "jflib-voice"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "014c2d12d0e681c23ca27fd956fd5762d5be54adaa4b8dde6c33933cab442eb9"
+checksum = "91c7e174c8e651abaa47cb38fee35dff2522132506b8a9b980920e35a07e4b7a"
+dependencies = [
+ "jflib-rt",
+]
+
+[[package]]
+name = "jflib-wgsl"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "73ffacc2d60be1baec3bbd6713e1e4fc985a9e519b4de11c82473a4b7825ec86"
 dependencies = [
  "jflib-shader",
 ]
 
 [[package]]
 name = "jflib-x509"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ab1040a237b4d684d03b90aeea04800294b759968fa0e1b9b9eaa27a9ba3e271"
+checksum = "e24075f0cf8406bad9bb6560f1da7f91abc7557f646087a4e6cf702b601c8341"
 dependencies = [
  "jflib-crypto",
 ]

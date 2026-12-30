@@ -143,7 +143,7 @@ pub(crate) fn chrome_wnd_open(c: &Chrome, i: i32) -> Shared<i32> {
 pub(crate) fn chrome_states(p: &mut Pn, ui: &mut Ui) {
     for (i, f) in p.chrome.wnd_open.iter().enumerate() {
         let shown = f.get() != 0 && !crate::workspace::panels::dock::dock_hidden(&p.dock, i as i32);
-        crate::app::commands::pn_cmd_set(ui, CMD_WND_TOOLS + i as u32, if shown { CF_CHECKED } else { 0 });
+        crate::app::commands::pn_cmd_set(ui, CMD_WND_TOOLS + i as u32, CF_CHECKABLE | if shown { CF_CHECKED } else { 0 });
     }
     crate::app::commands::pn_cmd_set(ui, CMD_WND_RESET, 0);
 }

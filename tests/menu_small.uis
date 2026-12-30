@@ -14,7 +14,7 @@ move menuitem:"Porträt retuschieren…"
 wait 300
 expect menuitem:"Porträt retuschieren…" hover
 # the row is drawn, hovered (the flyout itself is F9F9F9)
-expect pixel 295 117 #F0F0F0
+expect pixel 313 117 #F0F0F0
 key esc
 key esc
 wait 16

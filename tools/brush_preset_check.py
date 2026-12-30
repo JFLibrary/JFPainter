@@ -31,13 +31,14 @@ def main():
     cases.mkdir(parents=True, exist_ok=True)
     harness = cases / 'parser.rs'
     # jflib::agent_core::json and jflib::base::xml, the two modules presets.rs uses, from Cargo's sources
+    # (since 0.2.3 both are modules of formats, which the two crates re-export)
     meta = json.loads(subprocess.run(['cargo', 'metadata', '--format-version', '1', '--offline', '--locked'],
                                      capture_output=True, check=True).stdout)
     src = {p['name']: Path(next(t['src_path'] for t in p['targets'] if 'lib' in t['kind'])).parent
-           for p in meta['packages'] if p['name'] in ('jflib-agent-core', 'jflib-base')}
+           for p in meta['packages'] if p['name'] == 'jflib-formats'}
     harness.write_text('extern crate alloc;\nextern crate self as jflib;\n' + ''.join(
         f'pub mod {outer} {{ #[path="{(src[crate] / file).as_posix()}"] pub mod {name}; }}\n' for outer, crate, name, file in [
-            ('agent_core', 'jflib-agent-core', 'json', 'json.rs'), ('base', 'jflib-base', 'xml', 'xml.rs')])
+            ('agent_core', 'jflib-formats', 'json', 'json.rs'), ('base', 'jflib-formats', 'xml', 'xml/mod.rs')])
         + f'#[path="{(ROOT / "src/tools/brushes/presets.rs").as_posix()}"] pub mod presets;\n', encoding='utf-8')
     exe = cases / ('parser-tests.exe' if os.name == 'nt' else 'parser-tests')
     subprocess.run(['rustc', '--edition=2024', '--test', str(harness), '-o', str(exe)], check=True)
